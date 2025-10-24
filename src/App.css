@@ -1,0 +1,327 @@
+/* --- Variables y Estilos Globales --- */
+:root {
+  --primary-color: #0A1931;
+  --accent-color: #673AB7;
+  --secondary-accent-color: #512DA8;
+  --text-color: #1E293B;
+  --text-light: #475569;
+  --background-color: #FFFFFF;
+  --light-gray: #F8FAFC;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 60px 0;
+}
+
+/* --- Tipografía Fluida --- */
+h1 {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+}
+h2 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+p {
+  color: var(--text-light);
+  margin-top: 0;
+}
+
+/* --- Header y Menú de Hamburguesa --- */
+.header {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header.scrolled {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+}
+
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-decoration: none;
+  z-index: 1001; /* Para estar por encima del menú móvil */
+}
+
+/* Ocultar botón de descarga en la barra de navegación por defecto */
+.nav-cta-button {
+  display: none;
+}
+
+/* --- Estilos del Menú Móvil --- */
+.hamburger {
+  display: block;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--primary-color);
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--background-color);
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.nav-links.open {
+  transform: translateX(0);
+}
+
+.nav-links a {
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+/* --- Hero Section --- */
+.hero {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 650px;
+  margin: 0 auto 40px;
+}
+
+.store-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.store-buttons a img {
+  height: 45px;
+}
+
+.hero-image {
+  margin-top: 50px;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* --- Features Section --- */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  margin-top: 50px;
+}
+
+/* --- How It Works Section --- */
+.how-it-works-step {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.step-image {
+  margin-bottom: 20px;
+}
+.step-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+}
+.step-content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* --- Testimonials Section --- */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  margin-top: 50px;
+}
+
+/* --- Call To Action Section --- */
+.cta-section {
+  padding: 60px 20px;
+  margin: 60px 0;
+}
+
+/* --- Footer --- */
+.footer-content {
+  text-align: center;
+}
+.footer-links {
+  margin-top: 30px;
+}
+
+/* =============================================== */
+/* --- TABLET BREAKPOINT (min-width: 768px) --- */
+/* =============================================== */
+@media (min-width: 768px) {
+  section {
+    padding: 80px 0;
+  }
+  
+  /* --- Header & Navegación --- */
+  .hamburger {
+    display: none;
+  }
+  .nav-links {
+    position: static;
+    flex-direction: row;
+    height: auto;
+    width: auto;
+    background: none;
+    transform: none;
+    gap: 30px;
+  }
+  .nav-links a {
+    font-size: 1rem;
+  }
+  .nav-cta-button {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 8px;
+    background-color: var(--accent-color);
+    color: white;
+  }
+  
+  /* --- Hero --- */
+  .hero p {
+    font-size: 1.2rem;
+  }
+  .store-buttons a img {
+    height: 50px;
+  }
+  .hero-image img {
+    max-width: 450px;
+  }
+
+  /* --- Grids --- */
+  .features-grid, .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* --- How It Works --- */
+  .how-it-works-step {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    text-align: left;
+  }
+  .how-it-works-step:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+  .step-image {
+    flex: 1;
+    margin-bottom: 0;
+  }
+  .step-content {
+    flex: 1;
+    margin: 0;
+  }
+
+  /* --- Footer --- */
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .footer-links {
+    margin-top: 0;
+  }
+}
+
+/* =============================================== */
+/* --- DESKTOP BREAKPOINT (min-width: 1024px) --- */
+/* =============================================== */
+@media (min-width: 1024px) {
+  section {
+    padding: 100px 0;
+  }
+  
+  /* --- Hero --- */
+  .hero {
+    display: flex;
+    text-align: left;
+    gap: 40px;
+    align-items: center;
+  }
+  .hero-content {
+    flex: 1;
+  }
+  .hero h1, .hero p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .store-buttons {
+    justify-content: flex-start;
+  }
+  .hero-image {
+    flex: 1;
+    margin-top: 0;
+    text-align: right;
+  }
+  .hero-image img {
+    max-width: 500px;
+  }
+
+  /* --- Grids --- */
+  .features-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .testimonial-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
